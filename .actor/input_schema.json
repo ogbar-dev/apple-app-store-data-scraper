@@ -1,0 +1,276 @@
+{
+  "title": "Apple App Store Data Scraper",
+  "description": "Scrape Apple App Store app details, keyword search results, customer reviews from multiple countries in one run, and Top Free / Paid / Grossing charts. Uses Apple's public iTunes APIs and RSS feeds — no login, no proxies.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "modes": {
+      "title": "Modes",
+      "type": "array",
+      "description": "What to extract. Combine several modes in one run: e.g. 'charts' + 'reviews' pulls reviews for every app in the charts; 'search' + 'details' returns search results plus full details. If empty, modes are inferred from the inputs.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "search",
+          "details",
+          "reviews",
+          "charts"
+        ],
+        "enumTitles": [
+          "Search apps by keyword",
+          "App details by ID / URL",
+          "Customer reviews",
+          "Top charts"
+        ]
+      },
+      "default": [
+        "search"
+      ]
+    },
+    "searchTerms": {
+      "title": "Search keywords",
+      "type": "array",
+      "description": "Keywords to search in the App Store (search mode), e.g. 'habit tracker', 'budget planner'. Each keyword is searched in every selected country.",
+      "editor": "stringList",
+      "prefill": [
+        "habit tracker"
+      ]
+    },
+    "maxSearchResults": {
+      "title": "Max search results per keyword & country",
+      "type": "integer",
+      "description": "Apple returns at most ~200 results per search.",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 25
+    },
+    "apps": {
+      "title": "Apps (IDs, App Store URLs or bundle IDs)",
+      "type": "array",
+      "description": "Apps for details and reviews modes. Accepts numeric IDs ('324684580'), 'id324684580', App Store URLs ('https://apps.apple.com/us/app/spotify-music-and-podcasts/id324684580') or bundle IDs ('com.spotify.client').",
+      "editor": "stringList",
+      "prefill": [
+        "324684580"
+      ]
+    },
+    "countries": {
+      "title": "Country storefronts",
+      "type": "array",
+      "description": "Two-letter App Store country codes (us, gb, de, fr, hu, jp, ...). Details, search, charts and reviews are fetched for every country listed — reviews from all countries land in one dataset with a 'country' field.",
+      "editor": "stringList",
+      "default": [
+        "us"
+      ]
+    },
+    "device": {
+      "title": "Device",
+      "type": "string",
+      "description": "iPhone or iPad charts / search results.",
+      "enum": [
+        "iphone",
+        "ipad"
+      ],
+      "enumTitles": [
+        "iPhone",
+        "iPad"
+      ],
+      "default": "iphone"
+    },
+    "chartTypes": {
+      "title": "Chart types",
+      "type": "array",
+      "description": "Top charts to fetch (charts mode).",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "free",
+          "paid",
+          "grossing"
+        ],
+        "enumTitles": [
+          "Top Free",
+          "Top Paid",
+          "Top Grossing"
+        ]
+      },
+      "default": [
+        "free"
+      ]
+    },
+    "chartGenreId": {
+      "title": "Chart category (genre)",
+      "type": "string",
+      "description": "Limit charts to one App Store category.",
+      "enum": [
+        "",
+        "6000",
+        "6001",
+        "6002",
+        "6003",
+        "6004",
+        "6005",
+        "6006",
+        "6007",
+        "6008",
+        "6009",
+        "6010",
+        "6011",
+        "6012",
+        "6013",
+        "6014",
+        "6015",
+        "6016",
+        "6017",
+        "6018",
+        "6020",
+        "6023",
+        "6024",
+        "6026",
+        "6027"
+      ],
+      "enumTitles": [
+        "All categories",
+        "Business",
+        "Weather",
+        "Utilities",
+        "Travel",
+        "Sports",
+        "Social Networking",
+        "Reference",
+        "Productivity",
+        "Photo & Video",
+        "News",
+        "Navigation",
+        "Music",
+        "Lifestyle",
+        "Health & Fitness",
+        "Games",
+        "Finance",
+        "Entertainment",
+        "Education",
+        "Books",
+        "Medical",
+        "Food & Drink",
+        "Shopping",
+        "Developer Tools",
+        "Graphics & Design"
+      ],
+      "default": ""
+    },
+    "chartLimit": {
+      "title": "Chart size",
+      "type": "integer",
+      "description": "Number of apps per chart (Apple provides up to 200).",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 100
+    },
+    "enrichChartsWithDetails": {
+      "title": "Enrich chart entries with full app details",
+      "type": "boolean",
+      "description": "Adds ratings, rating counts, version, bundle ID, description, screenshots etc. to every chart entry via the lookup API.",
+      "default": true
+    },
+    "reviewSort": {
+      "title": "Review sort order",
+      "type": "string",
+      "enum": [
+        "mostrecent",
+        "mosthelpful"
+      ],
+      "enumTitles": [
+        "Most recent",
+        "Most helpful"
+      ],
+      "default": "mostrecent"
+    },
+    "ratings": {
+      "title": "Rating filter",
+      "type": "array",
+      "description": "Keep only reviews with these star ratings (e.g. 1 and 2 for complaints). Empty = all ratings.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "enumTitles": [
+          "1 star",
+          "2 stars",
+          "3 stars",
+          "4 stars",
+          "5 stars"
+        ]
+      },
+      "default": []
+    },
+    "reviewsSince": {
+      "title": "Reviews since",
+      "type": "string",
+      "description": "Only keep reviews posted on/after this date (YYYY-MM-DD) or within the last N days ('7d', '30d'). Empty = no date filter.",
+      "editor": "textfield"
+    },
+    "reviewKeywords": {
+      "title": "Review keyword filter",
+      "type": "array",
+      "description": "Keep only reviews whose title or text contains at least one of these words (case-insensitive).",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxReviewsPerAppPerCountry": {
+      "title": "Max reviews per app per country",
+      "type": "integer",
+      "description": "Apple's public review feed exposes at most 500 reviews (10 pages × 50) per app per country per sort order.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 100
+    },
+    "maxTotalReviews": {
+      "title": "Max total reviews",
+      "type": "integer",
+      "description": "Hard cap on reviews saved across all apps and countries.",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 1000
+    },
+    "monitorRatingChanges": {
+      "title": "Monitor rating changes between runs",
+      "type": "boolean",
+      "description": "Stores each app's average rating, rating count and version in a named key-value store and adds previousAverageRating, ratingDelta, ratingCountDelta, previousVersion and versionChanged to app/chart records on the next run.",
+      "default": false
+    },
+    "monitorStoreName": {
+      "title": "Rating monitor store name",
+      "type": "string",
+      "description": "Named key-value store used for rating snapshots (use different names for independent monitors).",
+      "default": "appstore-rating-monitor"
+    },
+    "includeDescription": {
+      "title": "Include app descriptions",
+      "type": "boolean",
+      "description": "Disable for compact, token-efficient output for AI agents.",
+      "default": true
+    },
+    "maxItems": {
+      "title": "Max total dataset items",
+      "type": "integer",
+      "description": "Hard cap on all items (apps, chart entries and reviews) saved to the dataset.",
+      "minimum": 1,
+      "maximum": 200000,
+      "default": 5000
+    },
+    "concurrency": {
+      "title": "Parallel requests",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "default": 4
+    }
+  }
+}

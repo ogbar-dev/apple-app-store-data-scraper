@@ -1,0 +1,185 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "apps": {
+      "title": "Apps & Charts",
+      "transformation": {
+        "fields": [
+          "type",
+          "chart",
+          "chartRank",
+          "searchRank",
+          "country",
+          "appId",
+          "name",
+          "developer",
+          "primaryGenre",
+          "price",
+          "formattedPrice",
+          "currency",
+          "averageRating",
+          "ratingCount",
+          "ratingDelta",
+          "ratingCountDelta",
+          "version",
+          "currentVersionReleaseDate",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "type": {
+            "label": "type",
+            "format": "text"
+          },
+          "chart": {
+            "label": "chart",
+            "format": "text"
+          },
+          "chartRank": {
+            "label": "chartRank",
+            "format": "number"
+          },
+          "searchRank": {
+            "label": "searchRank",
+            "format": "number"
+          },
+          "country": {
+            "label": "country",
+            "format": "number"
+          },
+          "appId": {
+            "label": "appId",
+            "format": "text"
+          },
+          "name": {
+            "label": "name",
+            "format": "text"
+          },
+          "developer": {
+            "label": "developer",
+            "format": "text"
+          },
+          "primaryGenre": {
+            "label": "primaryGenre",
+            "format": "text"
+          },
+          "price": {
+            "label": "price",
+            "format": "number"
+          },
+          "formattedPrice": {
+            "label": "formattedPrice",
+            "format": "number"
+          },
+          "currency": {
+            "label": "currency",
+            "format": "text"
+          },
+          "averageRating": {
+            "label": "averageRating",
+            "format": "number"
+          },
+          "ratingCount": {
+            "label": "ratingCount",
+            "format": "number"
+          },
+          "ratingDelta": {
+            "label": "ratingDelta",
+            "format": "number"
+          },
+          "ratingCountDelta": {
+            "label": "ratingCountDelta",
+            "format": "number"
+          },
+          "version": {
+            "label": "version",
+            "format": "text"
+          },
+          "currentVersionReleaseDate": {
+            "label": "currentVersionReleaseDate",
+            "format": "text"
+          },
+          "url": {
+            "label": "url",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "reviews": {
+      "title": "Customer Reviews",
+      "transformation": {
+        "fields": [
+          "type",
+          "country",
+          "appId",
+          "appName",
+          "rating",
+          "title",
+          "text",
+          "author",
+          "appVersion",
+          "updatedAt",
+          "voteCount",
+          "reviewId"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "type": {
+            "label": "type",
+            "format": "text"
+          },
+          "country": {
+            "label": "country",
+            "format": "number"
+          },
+          "appId": {
+            "label": "appId",
+            "format": "text"
+          },
+          "appName": {
+            "label": "appName",
+            "format": "text"
+          },
+          "rating": {
+            "label": "rating",
+            "format": "number"
+          },
+          "title": {
+            "label": "title",
+            "format": "text"
+          },
+          "text": {
+            "label": "text",
+            "format": "text"
+          },
+          "author": {
+            "label": "author",
+            "format": "text"
+          },
+          "appVersion": {
+            "label": "appVersion",
+            "format": "text"
+          },
+          "updatedAt": {
+            "label": "updatedAt",
+            "format": "date"
+          },
+          "voteCount": {
+            "label": "voteCount",
+            "format": "number"
+          },
+          "reviewId": {
+            "label": "reviewId",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "apple-app-store-data-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Apple App Store Data Scraper for Apify Store (app details, search, multi-country reviews, top charts, rating monitoring)",
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "start:dev": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "apify": "^3.4.0" },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

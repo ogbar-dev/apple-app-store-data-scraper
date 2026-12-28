@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apple-app-store-data-scraper",
+  "title": "Apple App Store Scraper: App Details, Reviews & Top Charts",
+  "description": "Scrape Apple App Store app details, keyword search rankings, customer reviews from many countries in one run, Top Free/Paid/Grossing charts, and rating changes between runs. Clean JSON, no login, no proxies.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "ts-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": "./output_schema.json"
+}

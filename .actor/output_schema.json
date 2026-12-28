@@ -1,0 +1,21 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of Apple App Store Data Scraper",
+  "properties": {
+    "apps": {
+      "type": "string",
+      "title": "Apps & Chart Entries",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=apps"
+    },
+    "reviews": {
+      "type": "string",
+      "title": "Customer Reviews",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=reviews"
+    },
+    "dataset": {
+      "type": "string",
+      "title": "All Results (JSON)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

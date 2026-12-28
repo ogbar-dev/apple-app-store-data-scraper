@@ -1,0 +1,14 @@
+{
+  "app-result": {
+    "eventTitle": "App / Chart Entry Extracted",
+    "eventDescription": "Charged once per app saved to the dataset: search result, app details record, or top-chart entry (enriched with ratings and details when enabled). Errors and duplicates are free.",
+    "eventPriceUsd": 0.002,
+    "isPrimaryEvent": false
+  },
+  "review": {
+    "eventTitle": "Customer Review Extracted",
+    "eventDescription": "Charged once per App Store customer review saved to the dataset, from any country. Reviews filtered out by rating, date or keyword filters are free.",
+    "eventPriceUsd": 0.0003,
+    "isPrimaryEvent": true
+  }
+}
