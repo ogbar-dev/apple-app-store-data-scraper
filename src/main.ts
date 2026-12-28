@@ -308,6 +308,12 @@ try {
   if (modes.includes("reviews") && !limitReached) {
     const targets = new Map<string, string | null>();
     for (const id of explicitAppIds) targets.set(id, discoveredApps.get(id) ?? null);
+    // Fill in app names for explicitly listed apps not already discovered
+    const unnamed = [...targets.entries()].filter(([, n]) => !n).map(([id]) => id);
+    if (unnamed.length) {
+      const names = await lookupApps(unnamed, countries[0]);
+      for (const [id, rec] of names) targets.set(id, rec.name);
+    }
     // Combined run: also review apps found via search/charts/details
     if (modes.length > 1) for (const [id, name] of discoveredApps) if (!targets.has(id)) targets.set(id, name);
     if (targets.size === 0) log.warning("Reviews mode selected but no apps provided (pass app IDs/URLs, or combine with search/charts).");
