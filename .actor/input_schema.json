@@ -43,7 +43,8 @@
       "description": "Apple returns at most ~200 results per search.",
       "minimum": 1,
       "maximum": 200,
-      "default": 25
+      "default": 25,
+      "editor": "number"
     },
     "apps": {
       "title": "Apps (IDs, App Store URLs or bundle IDs)",
@@ -75,7 +76,8 @@
         "iPhone",
         "iPad"
       ],
-      "default": "iphone"
+      "default": "iphone",
+      "editor": "select"
     },
     "chartTypes": {
       "title": "Chart types",
@@ -157,7 +159,8 @@
         "Developer Tools",
         "Graphics & Design"
       ],
-      "default": ""
+      "default": "",
+      "editor": "select"
     },
     "chartLimit": {
       "title": "Chart size",
@@ -165,13 +168,15 @@
       "description": "Number of apps per chart (Apple provides up to 200).",
       "minimum": 1,
       "maximum": 200,
-      "default": 100
+      "default": 100,
+      "editor": "number"
     },
     "enrichChartsWithDetails": {
       "title": "Enrich chart entries with full app details",
       "type": "boolean",
       "description": "Adds ratings, rating counts, version, bundle ID, description, screenshots etc. to every chart entry via the lookup API.",
-      "default": true
+      "default": true,
+      "editor": "checkbox"
     },
     "reviewSort": {
       "title": "Review sort order",
@@ -184,7 +189,9 @@
         "Most recent",
         "Most helpful"
       ],
-      "default": "mostrecent"
+      "default": "mostrecent",
+      "description": "Review sort order",
+      "editor": "select"
     },
     "ratings": {
       "title": "Rating filter",
@@ -229,7 +236,8 @@
       "description": "Apple's public review feed exposes at most 500 reviews (10 pages × 50) per app per country per sort order.",
       "minimum": 1,
       "maximum": 500,
-      "default": 100
+      "default": 100,
+      "editor": "number"
     },
     "maxTotalReviews": {
       "title": "Max total reviews",
@@ -237,25 +245,29 @@
       "description": "Hard cap on reviews saved across all apps and countries.",
       "minimum": 1,
       "maximum": 100000,
-      "default": 1000
+      "default": 1000,
+      "editor": "number"
     },
     "monitorRatingChanges": {
       "title": "Monitor rating changes between runs",
       "type": "boolean",
       "description": "Stores each app's average rating, rating count and version in a named key-value store and adds previousAverageRating, ratingDelta, ratingCountDelta, previousVersion and versionChanged to app/chart records on the next run.",
-      "default": false
+      "default": false,
+      "editor": "checkbox"
     },
     "monitorStoreName": {
       "title": "Rating monitor store name",
       "type": "string",
       "description": "Named key-value store used for rating snapshots (use different names for independent monitors).",
-      "default": "appstore-rating-monitor"
+      "default": "appstore-rating-monitor",
+      "editor": "textfield"
     },
     "includeDescription": {
       "title": "Include app descriptions",
       "type": "boolean",
       "description": "Disable for compact, token-efficient output for AI agents.",
-      "default": true
+      "default": true,
+      "editor": "checkbox"
     },
     "maxItems": {
       "title": "Max total dataset items",
@@ -263,14 +275,17 @@
       "description": "Hard cap on all items (apps, chart entries and reviews) saved to the dataset.",
       "minimum": 1,
       "maximum": 200000,
-      "default": 5000
+      "default": 5000,
+      "editor": "number"
     },
     "concurrency": {
       "title": "Parallel requests",
       "type": "integer",
       "minimum": 1,
       "maximum": 8,
-      "default": 4
+      "default": 4,
+      "description": "Parallel requests",
+      "editor": "number"
     }
   }
 }
